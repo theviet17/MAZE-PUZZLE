@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class MazeGenerate : MonoBehaviour
 {
+    [Header("Settings")]
     public int width = 10;
     public int height = 10;
     public float cellSize = 1f;
@@ -15,7 +16,12 @@ public class MazeGenerate : MonoBehaviour
     (int row, int col) startNode;
     (int row, int col) endNode;
 
-    public bool isGened = false;
+    [HideInInspector] public bool isGened = false;
+
+    [Header ("Combine")]
+    [Tooltip ("Khi bắt đầu, tùy chọn combine mesh để thấy được sự khác biệt về fps với maze lớn")]
+    public bool needCombinMesh = false;
+    public float fps;
 
     static readonly (int dr, int dc, Tile.Direction dir, Tile.Direction opp)[] DIRS =
     {
@@ -31,12 +37,18 @@ public class MazeGenerate : MonoBehaviour
         SetCam();
         Invoke("GenerateMaze", 1f);
     }
-
+    private void Update()
+    {
+        if (!isGened) return;
+        fps = 1f / Time.smoothDeltaTime;
+    }
     void GenerateMaze()
     {
         int visitedCount = 0;
 
         DFS(startNode, ref visitedCount);
+
+        if(needCombinMesh) GetComponent<MeshCombine>().CombineNow();
 
         isGened = true;
 
@@ -107,11 +119,11 @@ public class MazeGenerate : MonoBehaviour
                 t.cellPosition.text = $"{row},{col}";
                 t.mazePos = (row, col);
                 grid[row, col] = t;
-
+                SetWall(row, col);
             }
         }
-        grid[startNode.row, startNode.col].OpenWall(Tile.Direction.top);
-        grid[endNode.row, endNode.col].OpenWall(Tile.Direction.bottom);
+        grid[startNode.row, startNode.col].OpenWall(Tile.Direction.top, false);
+        grid[endNode.row, endNode.col].OpenWall(Tile.Direction.bottom, false);
     }
 
     void SetCam()
@@ -164,6 +176,41 @@ public class MazeGenerate : MonoBehaviour
         return order;
     }
 
+    void SetWall(int row, int col)
+    {
+        if (row != endNode.row) grid[row, col].OpenWall(Tile.Direction.bottom, false);
+        else if (col != endNode.col) grid[row, col].OpenWall(Tile.Direction.right, false);
+
+        if (row == 0 && col == 0)
+        {
+            grid[row, col].ScaleWall(Tile.Direction.top, true);
+            grid[row, col].ScaleWall(Tile.Direction.left, true);
+        }
+        else if (row == 0 && col == endNode.col)
+        {
+            grid[row, col].ScaleWall(Tile.Direction.top, true);
+            grid[row, col].ScaleWall(Tile.Direction.right, true);
+        }
+        else if (row == endNode.row && col == 0)
+        {
+            grid[row, col].ScaleWall(Tile.Direction.bottom, true);
+            grid[row, col].ScaleWall(Tile.Direction.left, true);
+        }
+        else if (row == endNode.row && col == endNode.col)
+        {
+            grid[row, col].ScaleWall(Tile.Direction.bottom, true);
+            grid[row, col].ScaleWall(Tile.Direction.right, true);
+        }
+        else
+        {
+            if (row == 0) grid[row, col].ScaleWall(Tile.Direction.top);
+            else if (row == endNode.row) grid[row, col].ScaleWall(Tile.Direction.bottom);
+            else if (col == 0) grid[row, col].ScaleWall(Tile.Direction.left);
+            else if (col == endNode.col) grid[row, col].ScaleWall(Tile.Direction.right);
+        }
+    }
+
+
     void ShuffleDirIndices(int[] order)
     {
         for (int i = order.Length - 1; i > 0; i--)
@@ -172,6 +219,5 @@ public class MazeGenerate : MonoBehaviour
             (order[i], order[j]) = (order[j], order[i]);
         }
     }
-
 
 }

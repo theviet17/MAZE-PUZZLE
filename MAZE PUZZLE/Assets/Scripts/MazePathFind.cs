@@ -18,17 +18,16 @@ public class MazePathFind : MonoBehaviour
     {
         if(Input.GetMouseButtonDown(0))
         {
-            CharacterControll();
+            Move();
         }
     }
     Tween movingTween;
     int drawStartIndex = 0;
     List<Vector3> path = new List<Vector3>();
-    public void CharacterControll()
+    public void Move()
     {
         if(!m_mazeGenerate.isGened ) return;
-        movingTween.Kill();
-
+        
         var start = WorldToGrid(character.transform.position);
 
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -37,6 +36,8 @@ public class MazePathFind : MonoBehaviour
         Vector3 world = hit.point;
         world.z = 0f;
         var target = WorldToGrid(world);
+
+        movingTween.Kill();
 
         List<(int row, int col)> A = AStar(start, target);
 
@@ -50,6 +51,7 @@ public class MazePathFind : MonoBehaviour
             else if (i == A.Count - 1) path.Add(world);
             else path.Add(GridToWorldCenter(A[i]));
         }
+
         movingTween = character.transform.DOPath(path.ToArray(), 0.2f * path.Count).SetEase(Ease.Linear)
             .OnWaypointChange(OnReachedWaypoint)
             .OnComplete(() => drawStartIndex = path.Count - 1);
@@ -89,7 +91,7 @@ public class MazePathFind : MonoBehaviour
 
         open.Add((startNode.row, startNode.col, H_cost(startNode.row, startNode.col)));
 
-        int[] dr = { -1, 1, 0, 0 }; // lên, xuống, trái, phải
+        int[] dr = { -1, 1, 0, 0 }; 
         int[] dc = { 0, 0, -1, 1 };
 
         while (open.Count > 0)

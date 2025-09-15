@@ -27,22 +27,46 @@ public class Tile : MonoBehaviour
     public GameObject rightWall;
     public TMP_Text cellPosition;
 
-    public void OpenWall(Direction d , bool isDefault = false)
+    public void OpenWall(Direction d , bool isOpen = true)
     {
         switch (d)
         {
             case Direction.top:
-                top = true;
+                if (isOpen) top = true;
                 topWall.gameObject.SetActive(false); break;
             case Direction.bottom:
-                bottom = true;
+                if (isOpen) bottom = true;
                 bottomWall.gameObject.SetActive(false); break;
             case Direction.left:
-                left = true;
+                if (isOpen) left = true;
                 leftWall.gameObject.SetActive(false); break;
             case Direction.right:
-                right = true;
+                if (isOpen) right = true;
                 rightWall.gameObject.SetActive(false); break;
+        }
+    }
+    public float borderScale;
+    public void ScaleWall(Direction d, bool isConner = false)
+    {
+        switch (d)
+        {
+            case Direction.top:
+                topWall.transform.localScale += new Vector3(isConner? borderScale*2:0 , borderScale, 0);
+                topWall.transform.position += new Vector3(0, borderScale/2, 0);
+                break;
+
+            case Direction.bottom:
+                bottomWall.transform.localScale += new Vector3(isConner ? borderScale*2 : 0, borderScale, 0);
+                bottomWall.transform.position += new Vector3(0, -borderScale/2, 0);
+                break;
+            case Direction.left:
+                leftWall.transform.localScale += new Vector3(borderScale, isConner ? borderScale*2 : 0, 0);
+                leftWall.transform.position += new Vector3(-borderScale/2, 0 , 0);
+                break;
+            case Direction.right:
+                rightWall.transform.localScale += new Vector3(borderScale, isConner ? borderScale*2: 0, 0);
+                rightWall.transform.position += new Vector3(borderScale/2, 0, 0);
+                break;
         }
     }
 }
