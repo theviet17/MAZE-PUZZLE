@@ -9,7 +9,7 @@ public class MazeGenerate : MonoBehaviour
     [Header("Settings")]
     public int width = 10;
     public int height = 10;
-    public float cellSize = 1f;
+    public const float cellSize = 1f; // thay đổi tương ứng với size tilePrefab, không có tác dụng nếu khác size của tilePrefab
     public Tile tilePrefab;                
 
     public Tile[,] grid;
@@ -21,7 +21,7 @@ public class MazeGenerate : MonoBehaviour
 
     [Header ("Combine")]
     [Tooltip ("Khi bắt đầu, tùy chọn combine mesh để thấy được sự khác biệt về fps với maze lớn")]
-    public bool needCombinMesh = false;
+    public bool needCombineMesh = false;
     public float fps;
 
     static readonly (int dr, int dc, Tile.Direction dir, Tile.Direction opp)[] DIRS =
@@ -49,7 +49,7 @@ public class MazeGenerate : MonoBehaviour
 
         DFS(startNode, ref visitedCount);
 
-        if(needCombinMesh) GetComponent<MeshCombine>().CombineNow();
+        if(needCombineMesh) GetComponent<MeshCombine>().CombineNow();
 
         isGened = true;
 

@@ -156,11 +156,11 @@ public class MazePathFind : MonoBehaviour
 
     (int row, int col) WorldToGrid(Vector3 world)
     {
-        float xOffset = (m_mazeGenerate.width - 1) * m_mazeGenerate.cellSize * 0.5f;
-        float yOffset = (m_mazeGenerate.height - 1) * m_mazeGenerate.cellSize * 0.5f;
+        float xOffset = (m_mazeGenerate.width - 1) * MazeGenerate.cellSize * 0.5f;
+        float yOffset = (m_mazeGenerate.height - 1) * MazeGenerate.cellSize * 0.5f;
 
-        int col = Mathf.RoundToInt((world.x + xOffset) / m_mazeGenerate.cellSize);
-        int inv = Mathf.RoundToInt((world.y + yOffset) / m_mazeGenerate.cellSize);
+        int col = Mathf.RoundToInt((world.x + xOffset) / MazeGenerate.cellSize);
+        int inv = Mathf.RoundToInt((world.y + yOffset) / MazeGenerate.cellSize);
         int row = m_mazeGenerate.height - 1 - inv;
 
         // Chặn biên
@@ -171,11 +171,11 @@ public class MazePathFind : MonoBehaviour
 
     Vector3 GridToWorldCenter((int row, int col) rc)
     {
-        float xOffset = (m_mazeGenerate.width - 1) * m_mazeGenerate.cellSize * 0.5f;
-        float yOffset = (m_mazeGenerate.height - 1) * m_mazeGenerate.cellSize * 0.5f;
+        float xOffset = (m_mazeGenerate.width - 1) * MazeGenerate.cellSize * 0.5f;
+        float yOffset = (m_mazeGenerate.height - 1) * MazeGenerate.cellSize * 0.5f;
 
-        float worldX = rc.col * m_mazeGenerate.cellSize - xOffset;
-        float worldY = (m_mazeGenerate.height - 1 - rc.row) * m_mazeGenerate.cellSize - yOffset;
+        float worldX = rc.col * MazeGenerate.cellSize - xOffset;
+        float worldY = (m_mazeGenerate.height - 1 - rc.row) * MazeGenerate.cellSize - yOffset;
         return new Vector3(worldX, worldY, character.transform.position.z);
     }
     void OnDrawGizmos()
