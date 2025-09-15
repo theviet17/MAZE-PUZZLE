@@ -164,8 +164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb825b3a6cbf92b46910771dadf7be77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 70
-  height: 50
+  width: 30
+  height: 15
   cellSize: 1
   tilePrefab: {fileID: 2212973}
   isGened: 0
@@ -330,7 +330,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -557,6 +557,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1706145687900689257, guid: 13a988bac85d9e8459083eb17598cceb, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 36ee803bcd1c86c4186f91ce771f35d8, type: 2}
     - target: {fileID: 2681158890440371811, guid: 13a988bac85d9e8459083eb17598cceb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

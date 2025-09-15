@@ -2,6 +2,7 @@
 using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class MazeGenerate : MonoBehaviour
 {
@@ -124,6 +125,8 @@ public class MazeGenerate : MonoBehaviour
         }
         grid[startNode.row, startNode.col].OpenWall(Tile.Direction.top, false);
         grid[endNode.row, endNode.col].OpenWall(Tile.Direction.bottom, false);
+
+        GetComponent<MazePathFind>().character.transform.position = grid[startNode.row, startNode.col].transform.position;
     }
 
     void SetCam()
@@ -179,7 +182,7 @@ public class MazeGenerate : MonoBehaviour
     void SetWall(int row, int col)
     {
         if (row != endNode.row) grid[row, col].OpenWall(Tile.Direction.bottom, false);
-        else if (col != endNode.col) grid[row, col].OpenWall(Tile.Direction.right, false);
+        if (col != endNode.col) grid[row, col].OpenWall(Tile.Direction.right, false);
 
         if (row == 0 && col == 0)
         {
